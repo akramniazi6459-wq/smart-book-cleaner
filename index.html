@@ -7,18 +7,22 @@
 <title>Smart Book Cleaner</title>
 <style>
 :root{--bg:#f5f2eb;--card:#fff;--ink:#20231f;--muted:#68716a;--accent:#286b52;--line:#e4e0d7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Naskh Arabic",sans-serif}
-main{max-width:760px;margin:auto;padding:18px 14px 40px}.hero{text-align:center;padding:18px 8px}
-h1{margin:0 0 6px;font-size:27px}.sub{color:var(--muted);font-size:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Naskh Arabic",sans-serif}
+main{max-width:760px;margin:auto;padding:18px 14px 40px}
+.hero{text-align:center;padding:18px 8px}
+h1{margin:0 0 6px;font-size:27px}
+.sub{color:var(--muted);font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #00000008}
 label{display:block;font-weight:650;margin:12px 0 6px}
 input[type=file]{width:100%;padding:12px;border:1px dashed #a9b4aa;border-radius:10px;background:#fbfaf7}
-select,button{font:inherit}select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+select,button{font:inherit}
+select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .rangehead{display:flex;justify-content:space-between;gap:10px;font-size:14px}
 input[type=range]{width:100%;accent-color:var(--accent)}
-.check{display:flex;align-items:center;gap:9px;margin:11px 0;font-weight:500}
 button{border:0;border-radius:11px;padding:12px 16px;background:var(--accent);color:white;font-weight:700;width:100%;margin-top:10px}
-button:disabled{opacity:.45}button.secondary{background:#e8eee9;color:#214b3b}
+button:disabled{opacity:.45}
+button.secondary{background:#e8eee9;color:#214b3b}
 .preview{background:#eeeae1;border-radius:12px;min-height:120px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
 canvas{max-width:100%;height:auto;display:block;box-shadow:0 2px 10px #0002;background:white}
 .status{font-size:14px;color:var(--muted);white-space:pre-wrap;line-height:1.6}
@@ -31,51 +35,58 @@ canvas{max-width:100%;height:auto;display:block;box-shadow:0 2px 10px #0002;back
 </head>
 <body>
 <main>
- <header class="hero">
-  <div style="font-size:38px">📚</div>
-  <h1>Smart Book Cleaner</h1>
-  <div class="sub">اسکین شدہ اردو، عربی اور دوسری کتابوں کے صفحات صاف کریں</div>
- </header>
+<header class="hero">
+ <div style="font-size:38px">📚</div>
+ <h1>Smart Book Cleaner</h1>
+ <div class="sub">اسکین شدہ اردو، عربی اور دوسری کتابوں کے صفحات صاف کریں</div>
+</header>
 
- <section class="card">
-  <label for="pdf">1۔ اپنی PDF کتاب منتخب کریں</label>
-  <input id="pdf" type="file" accept="application/pdf,.pdf">
-  <div id="fileInfo" class="status" style="margin-top:8px">ابھی کوئی کتاب منتخب نہیں کی گئی۔</div>
- </section>
+<section class="card">
+ <label for="pdf">1۔ اپنی PDF کتاب منتخب کریں</label>
+ <input id="pdf" type="file" accept="application/pdf,.pdf">
+ <div id="fileInfo" class="status" style="margin-top:8px">ابھی کوئی کتاب منتخب نہیں کی گئی۔</div>
+</section>
 
- <section class="card">
-  <h3 style="margin:0 0 8px">2۔ صفائی کی ترتیبات</h3>
-  <label for="paper">صفحے کا پس منظر</label>
-  <select id="paper">
-   <option value="white">سفید</option>
-   <option value="cream" selected>ہلکا کریم</option>
-   <option value="original">اصل رنگ برقرار</option>
-  </select>
-  <label class="rangehead"><span>سیاہی گہری کرنا</span><b id="darkVal">35%</b></label>
-  <input id="dark" type="range" min="0" max="100" value="35">
-  <label class="rangehead"><span>حروف کی موٹائی بڑھانا</span><b id="thickVal">10%</b></label>
-  <input id="thick" type="range" min="0" max="40" value="10">
-  <label class="rangehead"><span>داغ دھبے صاف کرنا</span><b id="spotVal">درمیانہ</b></label>
-  <input id="spot" type="range" min="0" max="100" value="45">
-  <label class="check"><input id="deskew" type="checkbox" checked disabled> ٹیڑھے صفحات سیدھے کرنا (اگلے ورژن میں)</label>
-  <p class="note">نوٹ: بہت زیادہ موٹائی بڑھانے سے باریک نقطے یا حروف آپس میں مل سکتے ہیں۔ پہلے کم مقدار آزمائیں۔</p>
- </section>
+<section class="card">
+ <h3 style="margin:0 0 8px">2۔ صفائی کی ترتیبات</h3>
+ <label for="preset">صفائی کا طریقہ منتخب کریں</label>
+ <select id="preset">
+  <option value="light">ہلکی صفائی</option>
+  <option value="medium" selected>درمیانی صفائی</option>
+  <option value="deep">مکمل صفائی</option>
+  <option value="custom">اپنی مرضی کی ترتیبات</option>
+ </select>
+ <label for="paper">صفحے کا پس منظر</label>
+ <select id="paper">
+  <option value="white">سفید</option>
+  <option value="cream" selected>ہلکا کریم</option>
+  <option value="original">اصل رنگ برقرار</option>
+ </select>
+ <label class="rangehead"><span>سیاہی گہری کرنا</span><b id="darkVal">35%</b></label>
+ <input id="dark" type="range" min="0" max="100" value="35">
+ <label class="rangehead"><span>حروف کی موٹائی بڑھانا</span><b id="thickVal">10%</b></label>
+ <input id="thick" type="range" min="0" max="40" value="10">
+ <label class="rangehead"><span>پس منظر کی صفائی</span><b id="spotVal">درمیانہ</b></label>
+ <input id="spot" type="range" min="0" max="100" value="45">
+ <p class="note">مکمل صفائی میں بھی پھٹے یا غائب حروف خود سے دوبارہ نہیں بنائے جاتے۔ زیادہ موٹائی سے نقطے اور باریک حروف آپس میں مل سکتے ہیں، اس لیے پہلے چند صفحات پر آزمائیں۔</p>
+</section>
 
- <section class="card">
-  <h3 style="margin:0 0 10px">3۔ صفحے کا پیش منظر</h3>
-  <div class="preview" id="preview"><span class="sub">کتاب منتخب کرنے کے بعد پہلا صفحہ یہاں نظر آئے گا۔</span></div>
-  <div class="row">
-   <button id="refresh" class="secondary" disabled>ترتیبات کے مطابق پیش منظر</button>
-   <button id="process" disabled>پوری PDF صاف کریں</button>
-  </div>
-  <div class="progress"><div id="bar"></div></div>
-  <div id="status" class="status" style="margin-top:9px">تیار</div>
-  <button id="download" disabled>صاف شدہ PDF ڈاؤن لوڈ کریں</button>
- </section>
- <section class="card">
-  <b>رازداری اور اہم معلومات</b>
-  <p class="note">اس نمونے میں PDF آپ کے براؤزر کے اندر پروسیس ہوتی ہے۔ کتاب کسی سرور پر اپ لوڈ نہیں کی جاتی۔ بڑی کتابیں یا کم RAM والے موبائل پر عمل سست ہو سکتا ہے۔ اصل PDF الگ محفوظ رکھیں۔ یہ ابتدائی ورژن ہے؛ دھندلے یا پھٹے ہوئے حروف کو مکمل طور پر بحال کرنے کی ضمانت نہیں دیتا۔</p>
- </section>
+<section class="card">
+ <h3 style="margin:0 0 10px">3۔ صفحے کا پیش منظر</h3>
+ <div class="preview" id="preview"><span class="sub">کتاب منتخب کرنے کے بعد پہلا صفحہ یہاں نظر آئے گا۔</span></div>
+ <div class="row">
+  <button id="refresh" class="secondary" disabled>ترتیبات کے مطابق پیش منظر</button>
+  <button id="process" disabled>پوری PDF صاف کریں</button>
+ </div>
+ <div class="progress"><div id="bar"></div></div>
+ <div id="status" class="status" style="margin-top:9px">تیار</div>
+ <button id="download" disabled>صاف شدہ PDF ڈاؤن لوڈ کریں</button>
+</section>
+
+<section class="card">
+ <b>رازداری اور اہم معلومات</b>
+ <p class="note">PDF آپ کے براؤزر میں پروسیس ہوتی ہے، کسی سرور پر اپ لوڈ نہیں کی جاتی۔ بڑی کتابیں یا کم RAM والے موبائل پر عمل سست ہو سکتا ہے۔ اصل PDF الگ محفوظ رکھیں۔ یہ ورژن پس منظر اور سیاہی کی بنیادی تصویری اصلاح کرتا ہے؛ یہ ہر داغ کو الگ پہچان کر مٹانے یا دھندلے حروف کی اصل شکل بحال کرنے کی ضمانت نہیں دیتا۔</p>
+</section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -83,22 +94,44 @@ canvas{max-width:100%;height:auto;display:block;box-shadow:0 2px 10px #0002;back
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc =
  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
 const $=id=>document.getElementById(id);
-let pdfDoc=null, originalBytes=null, outputBlob=null, firstCanvas=null, fileName='cleaned-book';
-const controls=['dark','thick','spot'];
-controls.forEach(id=>$(id).addEventListener('input',()=>{
- if(id==='dark') $('darkVal').textContent=$('dark').value+'%';
- if(id==='thick') $('thickVal').textContent=$('thick').value+'%';
- if(id==='spot') $('spotVal').textContent=$('spot').value<30?'کم':$('spot').value<70?'درمیانہ':'زیادہ';
-}));
+let pdfDoc=null, originalBytes=null, outputBlob=null, fileName='cleaned-book';
+
+function updateLabels(){
+ $('darkVal').textContent=$('dark').value+'%';
+ $('thickVal').textContent=$('thick').value+'%';
+ const v=Number($('spot').value);
+ $('spotVal').textContent=v<30?'کم':v<70?'درمیانہ':'زیادہ';
+}
+function setPreset(name){
+ const presets={
+  light:{dark:18,thick:0,spot:25,paper:'cream'},
+  medium:{dark:35,thick:8,spot:48,paper:'cream'},
+  deep:{dark:52,thick:12,spot:72,paper:'white'}
+ };
+ if(!presets[name])return;
+ const p=presets[name];
+ $('dark').value=p.dark;$('thick').value=p.thick;$('spot').value=p.spot;$('paper').value=p.paper;
+ updateLabels();
+}
+$('preset').addEventListener('change',()=>{
+ if($('preset').value!=='custom')setPreset($('preset').value);
+});
+['dark','thick','spot','paper'].forEach(id=>{
+ $(id).addEventListener('input',()=>{
+  $('preset').value='custom';
+  updateLabels();
+ });
+});
+updateLabels();
 
 $('pdf').addEventListener('change',async e=>{
- const f=e.target.files[0]; if(!f)return;
+ const f=e.target.files[0];if(!f)return;
  outputBlob=null;$('download').disabled=true;
  $('status').textContent='PDF کھولی جا رہی ہے...';
  try{
-  originalBytes=await f.arrayBuffer(); fileName=f.name.replace(/\.pdf$/i,'')+'-cleaned';
+  originalBytes=await f.arrayBuffer();
+  fileName=f.name.replace(/\.pdf$/i,'')+'-cleaned';
   pdfDoc=await pdfjsLib.getDocument({data:new Uint8Array(originalBytes.slice(0))}).promise;
   $('fileInfo').textContent=`کتاب: ${f.name}\nکل صفحات: ${pdfDoc.numPages}`;
   $('refresh').disabled=false;$('process').disabled=false;
@@ -109,44 +142,46 @@ $('pdf').addEventListener('change',async e=>{
 async function renderPage(pageNo,scale=1.5){
  const page=await pdfDoc.getPage(pageNo);
  const viewport=page.getViewport({scale});
- const c=document.createElement('canvas');c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);
+ const c=document.createElement('canvas');
+ c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);
  await page.render({canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport}).promise;
  return c;
 }
+
 function cleanCanvas(src){
  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;
  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(src,0,0);
  const im=ctx.getImageData(0,0,c.width,c.height),d=im.data;
  const dark=Number($('dark').value)/100, spot=Number($('spot').value)/100;
  const mode=$('paper').value;
- // Preserve the original pixel layout; adjust luminance and paper tone only.
  for(let i=0;i<d.length;i+=4){
   let y=.299*d[i]+.587*d[i+1]+.114*d[i+2];
   if(mode!=='original'){
    const paperLevel=mode==='cream'?247:255;
-   if(y>150){let t=Math.min(1,(y-150)/95);y=y+(paperLevel-y)*t*(.45+spot*.5);}
+   if(y>150){const t=Math.min(1,(y-150)/95);y=y+(paperLevel-y)*t*(.45+spot*.5);}
   }
   if(y<205){y=y-(y*dark*.40);}
   else if(spot>0){y=Math.min(255,y+(255-y)*spot*.30);}
   y=Math.max(0,Math.min(255,y));
-  if(mode==='cream' && y>225){d[i]=Math.min(255,y+1);d[i+1]=Math.min(255,y);d[i+2]=Math.max(0,y-7);}
-  else {d[i]=d[i+1]=d[i+2]=y;}
+  if(mode==='cream'&&y>225){d[i]=Math.min(255,y+1);d[i+1]=Math.min(255,y);d[i+2]=Math.max(0,y-7);}
+  else{d[i]=d[i+1]=d[i+2]=y;}
  }
  ctx.putImageData(im,0,0);
+
+ // Gentle dilation for very dark pixels. Kept deliberately limited for Urdu/Arabic dots.
  const amount=Number($('thick').value);
  if(amount>0){
-  const srcData=ctx.getImageData(0,0,c.width,c.height), s=srcData.data;
+  const srcData=ctx.getImageData(0,0,c.width,c.height),s=srcData.data;
   const out=ctx.createImageData(c.width,c.height),o=out.data;
-  // Gentle 3x3 dark-pixel expansion. Applied only at low strength.
-  const radius=amount>25?1:0;
+  const radius=amount>=20?1:0;
   for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
    const idx=(y*c.width+x)*4;let v=s[idx];
-   if(radius && v<210){
+   if(radius&&v<175){
     let mn=v;
     for(let yy=Math.max(0,y-1);yy<=Math.min(c.height-1,y+1);yy++)
      for(let xx=Math.max(0,x-1);xx<=Math.min(c.width-1,x+1);xx++)
       mn=Math.min(mn,s[(yy*c.width+xx)*4]);
-    v=v-(v-mn)*(amount/40)*.55;
+    v=v-(v-mn)*(amount/40)*.45;
    }
    o[idx]=o[idx+1]=o[idx+2]=v;o[idx+3]=255;
   }
@@ -154,17 +189,19 @@ function cleanCanvas(src){
  }
  return c;
 }
+
 async function renderPreview(){
  if(!pdfDoc)return;
  $('status').textContent='پیش منظر تیار ہو رہا ہے...';
  try{
-  firstCanvas=await renderPage(1,1.3);
-  const cleaned=cleanCanvas(firstCanvas);
+  const page=await renderPage(1,1.3);
+  const cleaned=cleanCanvas(page);
   $('preview').innerHTML='';cleaned.style.maxHeight='440px';$('preview').appendChild(cleaned);
   $('status').textContent='پہلا صفحہ تیار ہے۔ ترتیبات بدل کر دوبارہ پیش منظر دیکھیں۔';
  }catch(err){$('status').textContent='پیش منظر کی خرابی: '+err.message;}
 }
 $('refresh').onclick=renderPreview;
+
 $('process').onclick=async()=>{
  if(!pdfDoc)return;
  $('process').disabled=true;$('refresh').disabled=true;$('download').disabled=true;
@@ -173,14 +210,16 @@ $('process').onclick=async()=>{
  try{
   const out=await PDFLib.PDFDocument.create();
   for(let n=1;n<=pdfDoc.numPages;n++){
-   const page=await renderPage(n,1.7);
-   const cleaned=cleanCanvas(page);
+   const sourcePage=await pdfDoc.getPage(n);
+   const originalSize=sourcePage.getViewport({scale:1});
+   const rendered=await renderPage(n,1.7);
+   const cleaned=cleanCanvas(rendered);
    const png=await out.embedPng(cleaned.toDataURL('image/png'));
-   const p=out.addPage([cleaned.width*0.45,cleaned.height*0.45]);
-   p.drawImage(png,{x:0,y:0,width:p.getWidth(),height:p.getHeight()});
+   // Keep each output page at the original PDF page dimensions in points.
+   const p=out.addPage([originalSize.width,originalSize.height]);
+   p.drawImage(png,{x:0,y:0,width:originalSize.width,height:originalSize.height});
    $('bar').style.width=Math.round(n/pdfDoc.numPages*100)+'%';
    $('status').textContent=`صفحہ ${n} از ${pdfDoc.numPages} مکمل`;
-   // Give the mobile browser time to update the screen.
    await new Promise(resolve=>setTimeout(resolve,10));
   }
   const bytes=await out.save();
@@ -190,6 +229,7 @@ $('process').onclick=async()=>{
  }catch(err){$('status').textContent='عمل مکمل نہیں ہو سکا: '+err.message+'. چھوٹی PDF یا کم ریزولوشن آزمائیں۔';}
  finally{$('process').disabled=false;$('refresh').disabled=false;}
 };
+
 $('download').onclick=()=>{
  if(!outputBlob)return;
  const url=URL.createObjectURL(outputBlob),a=document.createElement('a');
